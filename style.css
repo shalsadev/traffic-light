@@ -65,3 +65,9 @@ body.dark-theme .road,body.dark-theme .road-v,body.dark-theme .road-h{background
 body.dark-theme .center-box{background-color:#1c2433;border-color:#775d34}
 body.dark-theme .signal{border-color:#65748a}
 @media(max-width:900px){.side{order:2}.scene-card{order:1}}
+
+/* Keep each signal beside its approach lane, at the four corners of the junction. */
+.signal-top{top:15%;left:69%}
+.signal-right{top:59%;right:15%;bottom:auto}
+.signal-bottom{right:69%;bottom:15%}
+.signal-left{left:23%;top:17%}
