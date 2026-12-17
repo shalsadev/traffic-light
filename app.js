@@ -19,8 +19,8 @@ let phaseIndex=0, remaining=10, running=true, speed=1, mode="tanpa", cycle=1, ca
 const durations={green:10,yellow:3,red:2};
 const colors=["redcar","goldcar","van","moto"];
 const durationOf=p=>durations[p.color];
-const activeDirs=()=>phases[phaseIndex].dirs;
-function waitForGreen(dir){if(activeDirs().includes(dir))return Math.ceil(remaining);let total=remaining;for(let n=1;n<=phases.length;n++){const p=phases[(phaseIndex+n)%phases.length];if(p.color==="green"&&p.dirs.includes(dir))return Math.ceil(total);total+=durationOf(p)}return Math.ceil(total)}
+const activeDirs=()=>phases[phaseIndex].dirs.slice(0,1);
+function waitForGreen(dir){if(activeDirs().includes(dir))return Math.ceil(remaining);let total=remaining;for(let n=1;n<=phases.length;n++){const p=phases[(phaseIndex+n)%phases.length];if(p.color==="green"&&p.dirs[0]===dir)return Math.ceil(total);total+=durationOf(p)}return Math.ceil(total)}
 function setPhase(index){const target=(index+phases.length)%phases.length,old=phaseIndex;if(old%3===2&&phases[target].color==="green"&&junctionIsOccupied()){remaining=.1;updateUI();return false}phaseIndex=target;if(old===phases.length-1&&phaseIndex===0)cycle++;remaining=durationOf(phases[phaseIndex]);updateUI();return true}
 function nextPhase(){setPhase(phaseIndex+1)}
 function carLength(car){return car.el.offsetHeight/$("#intersection").clientHeight*100}
