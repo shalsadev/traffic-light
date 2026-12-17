@@ -26,6 +26,7 @@ function setPhase(index){const target=(index+phases.length)%phases.length,old=ph
 function nextPhase(){setPhase(phaseIndex+1)}
 function carLength(car){return car.el.offsetHeight/$("#intersection").clientHeight*100}
 function carWidth(car){return car.el.offsetWidth/$("#intersection").clientWidth*100}
+function stopLines(){const scene=$("#intersection").getBoundingClientRect(),north=$(".stop-top").getBoundingClientRect(),south=$(".stop-bottom").getBoundingClientRect(),east=$(".stop-right").getBoundingClientRect(),west=$(".stop-left").getBoundingClientRect();return{utara:(north.top-scene.top)/scene.height*100,selatan:(south.bottom-scene.top)/scene.height*100,timur:(east.right-scene.left)/scene.width*100,barat:(west.left-scene.left)/scene.width*100}}
 function junctionIsOccupied(){return mode==="mobil"&&cars.some(car=>car.passed&&(car.dir==="utara"?car.y<71:car.dir==="selatan"?car.y+carLength(car)>29:car.dir==="timur"?car.x+carWidth(car)>32:car.x<68))}
 function waitingCount(dir){return mode==="mobil"?cars.filter(car=>car.dir===dir&&!car.passed).length:0}
 function updateUI(){
@@ -44,11 +45,11 @@ function renderCars(){cars.forEach(c=>{c.el.style.left=`${c.x}%`;c.el.style.top=
 function moveCars(delta){
  if(mode!=="mobil")return;
  const gap=3.5;
- const lanes={utara:{axis:"y",sign:1,stop:c=>35-carLength(c)},timur:{axis:"x",sign:-1,stop:65},selatan:{axis:"y",sign:-1,stop:65},barat:{axis:"x",sign:1,stop:c=>35-carWidth(c)}};
+ const lines=stopLines(),lanes={utara:{axis:"y",sign:1,stop:c=>lines.utara-carLength(c)-.8,line:lines.utara},timur:{axis:"x",sign:-1,stop:lines.timur+.8,line:lines.timur},selatan:{axis:"y",sign:-1,stop:lines.selatan+.8,line:lines.selatan},barat:{axis:"x",sign:1,stop:c=>lines.barat-carWidth(c)-.8,line:lines.barat}};
  Object.entries(lanes).forEach(([dir,lane])=>{
   const group=cars.filter(car=>car.dir===dir),active=activeDirs().includes(dir)&&phases[phaseIndex].color==="green",extent=car=>lane.axis==="y"?carLength(car):carWidth(car),coord=car=>car[lane.axis];
   const moving=group.filter(car=>active||car.passed);
-  moving.forEach(car=>{const amount=car.speed*10*delta;car[lane.axis]+=lane.sign*amount;if(active&&(lane.sign>0?coord(car)+extent(car)>=35:coord(car)<=65))car.passed=true;if(lane.sign>0&&coord(car)>105){car[lane.axis]-=120;car.passed=false}else if(lane.sign<0&&coord(car)<-5){car[lane.axis]+=120;car.passed=false}});
+  moving.forEach(car=>{const amount=car.speed*10*delta;car[lane.axis]+=lane.sign*amount;if(active&&(lane.sign>0?coord(car)+extent(car)>=lane.line:coord(car)<=lane.line))car.passed=true;if(lane.sign>0&&coord(car)>105){car[lane.axis]-=120;car.passed=false}else if(lane.sign<0&&coord(car)<-5){car[lane.axis]+=120;car.passed=false}});
   if(active)return;
   const queue=group.filter(car=>!car.passed).sort((a,b)=>lane.sign>0?coord(b)-coord(a):coord(a)-coord(b));
   let leader=null;
