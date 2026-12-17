@@ -79,3 +79,9 @@ body.dark-theme .signal{border-color:#65748a}
 .bulbs i{width:clamp(6px,1.9cqw,12px);height:clamp(6px,1.9cqw,12px);border-width:.15cqw}
 .car{transition:none;will-change:left,top}
 .car .wheel{animation:none}
+.direction-card{cursor:default}
+.standard-duration{display:grid;gap:8px;margin-top:14px;padding:12px 2px 1px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.standard-duration strong{color:var(--text);font-size:12px}
+.standard-duration span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+body.dark-theme .standard-duration{border-color:var(--line);color:var(--muted)}
+body.dark-theme .standard-duration strong{color:var(--text)}

@@ -9,12 +9,11 @@ Setelah folder ini diunggah ke repository GitHub:
 - Mode dengan mobil: `https://USERNAME.github.io/NAMA-REPOSITORY/?mode=mobil`
 
 ## Fitur
-- Simulasi siklus lampu 4 arah: hijau, kuning, dan all-red.
+- Simulasi berjalan otomatis; hanya satu arah yang mendapat lampu hijau setiap giliran.
+- Durasi simulasi tetap: hijau 10 detik, kuning 3 detik, dan all-red minimum 2 detik.
 - Mode tanpa mobil dan dengan mobil.
 - Countdown dan indikator status setiap arah.
-- Jeda/lanjut, berikutnya, dan reset.
-- Kecepatan 0.5x, 1x, dan 2x.
-- Pengaturan durasi lampu.
+- Kendaraan berhenti sebelum zebra cross dan menjaga jarak antrean.
 - Tema terang dan gelap.
 - Bisa dibuka di desktop maupun HP.
 

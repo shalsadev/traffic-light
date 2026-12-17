@@ -39,21 +39,12 @@
       <aside class="side">
         <section class="panel status-panel"><div class="panel-title"><h2>Status Lampu</h2><span class="cycle" id="cycle">Siklus #1</span></div>
           <div class="direction-grid">
-            <button class="direction-card" data-dir="utara"><span class="dir-heading">⬇ Utara <i class="mini-light red"></i></span><b class="dir-time" id="time-utara">10s</b><span class="dir-state" id="state-utara">Merah</span><small>3 antre</small></button>
-            <button class="direction-card" data-dir="timur"><span class="dir-heading">⬅ Timur <i class="mini-light red"></i></span><b class="dir-time" id="time-timur">10s</b><span class="dir-state" id="state-timur">Merah</span><small>2 antre</small></button>
-            <button class="direction-card" data-dir="selatan"><span class="dir-heading">⬆ Selatan <i class="mini-light red"></i></span><b class="dir-time" id="time-selatan">10s</b><span class="dir-state" id="state-selatan">Merah</span><small>6 antre</small></button>
-            <button class="direction-card" data-dir="barat"><span class="dir-heading">➡ Barat <i class="mini-light red"></i></span><b class="dir-time" id="time-barat">10s</b><span class="dir-state" id="state-barat">Merah</span><small>5 antre</small></button>
+            <article class="direction-card" data-dir="utara"><span class="dir-heading">⬇ Utara <i class="mini-light red"></i></span><b class="dir-time" id="time-utara">10s</b><span class="dir-state" id="state-utara">Merah</span><small>0 antre</small></article>
+            <article class="direction-card" data-dir="timur"><span class="dir-heading">⬅ Timur <i class="mini-light red"></i></span><b class="dir-time" id="time-timur">10s</b><span class="dir-state" id="state-timur">Merah</span><small>0 antre</small></article>
+            <article class="direction-card" data-dir="selatan"><span class="dir-heading">⬆ Selatan <i class="mini-light red"></i></span><b class="dir-time" id="time-selatan">10s</b><span class="dir-state" id="state-selatan">Merah</span><small>0 antre</small></article>
+            <article class="direction-card" data-dir="barat"><span class="dir-heading">➡ Barat <i class="mini-light red"></i></span><b class="dir-time" id="time-barat">10s</b><span class="dir-state" id="state-barat">Merah</span><small>0 antre</small></article>
           </div>
-        </section>
-        <section class="panel control-card"><h2>Kontrol Simulasi</h2>
-          <div class="control-row"><button id="playBtn" class="primary">Ⅱ Jeda</button><button id="nextBtn">⏭ Berikutnya</button><button id="resetBtn">🔄 Reset</button></div>
-          <div class="setting-row"><span>Kecepatan</span><div class="segmented"><button data-speed="0.5">0.5×</button><button class="selected" data-speed="1">1×</button><button data-speed="2">2×</button></div></div>
-          <div class="setting-row"><span>Preset Durasi</span><div class="segmented presets"><button data-preset="cepat">Cepat</button><button class="selected" data-preset="normal">Normal</button><button data-preset="padat">Padat</button></div></div>
-          <div class="sliders">
-            <label class="duration-row"><span>🟢 Hijau <b id="greenValue">10s</b></span><input id="greenDuration" type="range" min="5" max="60" value="10"></label>
-            <label class="duration-row"><span>🟠 Kuning <b id="yellowValue">3s</b></span><input id="yellowDuration" type="range" min="3" max="15" value="3"></label>
-            <label class="duration-row"><span>🔴 All-Red <b id="redValue">2s</b></span><input id="redDuration" type="range" min="2" max="10" value="2"></label>
-          </div>
+          <div class="standard-duration"><strong>Durasi standar</strong><span><i class="lg green"></i> Hijau 10 dtk <i class="lg yellow"></i> Kuning 3 dtk <i class="lg red"></i> All-red min. 2 dtk</span></div>
         </section>
       </aside>
     </section>
