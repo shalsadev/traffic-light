@@ -77,3 +77,5 @@ body.dark-theme .signal{border-color:#65748a}
 .signal .count{font-size:clamp(6px,1.4cqw,9px)}
 .bulbs{gap:clamp(2px,.5cqw,4px)}
 .bulbs i{width:clamp(6px,1.9cqw,12px);height:clamp(6px,1.9cqw,12px);border-width:.15cqw}
+.car{transition:none;will-change:left,top}
+.car .wheel{animation:none}

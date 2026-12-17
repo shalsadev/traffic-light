@@ -16,6 +16,7 @@ const phases = [
   {name:"All-Red",color:"red",dirs:[],desc:"Semua arah berhenti sebelum siklus kembali."}
 ];
 let phaseIndex=0, remaining=10, running=true, speed=1, mode="tanpa", cycle=1, cars=[];
+let lastFrameTime=0, uiElapsed=0;
 const durations={green:10,yellow:3,red:2};
 const colors=["redcar","goldcar","van","moto"];
 const durationOf=p=>durations[p.color];
@@ -36,23 +37,22 @@ function updateUI(){
  $("#playBtn").textContent=running?"Ⅱ Jeda":"▶ Lanjut";
  renderCars();
 }
-function tick(){if(!running)return;remaining-=.1*speed;if(remaining<=0){if(phases[phaseIndex].color==="red"&&junctionIsOccupied()){remaining=.1;updateUI()}else nextPhase()}else updateUI();moveCars()}
-setInterval(tick,100);
+function tick(now){if(!lastFrameTime)lastFrameTime=now;const delta=Math.min((now-lastFrameTime)/1000,.05);lastFrameTime=now;if(running){remaining-=delta*speed;let changed=false;if(remaining<=0){if(phases[phaseIndex].color==="red"&&junctionIsOccupied())remaining=.1;else{nextPhase();changed=true}}moveCars(delta*speed);uiElapsed+=delta;if(changed||uiElapsed>=.1){updateUI();uiElapsed=0}}requestAnimationFrame(tick)}
 function setMode(m){const changed=mode!==m;mode=m;$("#modeLabel").textContent=m==="mobil"?"Mode dengan mobil":"Mode tanpa mobil";$("#cars").style.display=m==="mobil"?"block":"none";$$(".mode-btn").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));const url=new URL(location.href);url.searchParams.set("mode",m);history.replaceState({},"",url);if(m==="mobil"&&(changed||!cars.length))createCars();renderCars()}
 function createCars(){const root=$("#cars");root.innerHTML="";cars=[];const paths={utara:[[44,8],[44,-23],[44,-54]],selatan:[[54,92],[54,123],[54,154]],timur:[[92,44],[123,44],[154,44]],barat:[[8,56],[-23,56],[-54,56]]};let i=0;Object.entries(paths).forEach(([dir,points])=>points.forEach(([x,y])=>{const el=document.createElement("div");el.className=`car dir-${dir} ${dir==="timur"||dir==="barat"?"horizontal":""} ${colors[i%colors.length]}`;el.innerHTML='<i class="wheel w1"></i><i class="wheel w2"></i><i class="wheel w3"></i><i class="wheel w4"></i><i class="window"></i><i class="headlight h1"></i><i class="headlight h2"></i>';root.appendChild(el);cars.push({el,dir,x,y,passed:false,speed:.8});i++}))}
 function renderCars(){cars.forEach(c=>{c.el.style.left=`${c.x}%`;c.el.style.top=`${c.y}%`})}
-function moveCars(){
+function moveCars(delta){
  if(mode!=="mobil")return;
  const gap=3.5;
  const lanes={utara:{axis:"y",sign:1,stop:c=>35-carLength(c)},timur:{axis:"x",sign:-1,stop:65},selatan:{axis:"y",sign:-1,stop:65},barat:{axis:"x",sign:1,stop:c=>35-carWidth(c)}};
  Object.entries(lanes).forEach(([dir,lane])=>{
   const group=cars.filter(car=>car.dir===dir),active=activeDirs().includes(dir)&&phases[phaseIndex].color==="green",extent=car=>lane.axis==="y"?carLength(car):carWidth(car),coord=car=>car[lane.axis];
   const moving=group.filter(car=>active||car.passed);
-  moving.forEach(car=>{const amount=car.speed*speed;car[lane.axis]+=lane.sign*amount;if(active&&(lane.sign>0?coord(car)+extent(car)>=35:coord(car)<=65))car.passed=true;if(lane.sign>0&&coord(car)>105){car[lane.axis]-=120;car.passed=false}else if(lane.sign<0&&coord(car)<-5){car[lane.axis]+=120;car.passed=false}});
+  moving.forEach(car=>{const amount=car.speed*10*delta;car[lane.axis]+=lane.sign*amount;if(active&&(lane.sign>0?coord(car)+extent(car)>=35:coord(car)<=65))car.passed=true;if(lane.sign>0&&coord(car)>105){car[lane.axis]-=120;car.passed=false}else if(lane.sign<0&&coord(car)<-5){car[lane.axis]+=120;car.passed=false}});
   if(active)return;
   const queue=group.filter(car=>!car.passed).sort((a,b)=>lane.sign>0?coord(b)-coord(a):coord(a)-coord(b));
   let leader=null;
-  queue.forEach(car=>{const old=coord(car),limit=typeof lane.stop==="function"?lane.stop(car):lane.stop;let next=lane.sign>0?Math.min(old+car.speed*speed,limit):Math.max(old-car.speed*speed,limit);
+  queue.forEach(car=>{const old=coord(car),limit=typeof lane.stop==="function"?lane.stop(car):lane.stop;let next=lane.sign>0?Math.min(old+car.speed*10*delta,limit):Math.max(old-car.speed*10*delta,limit);
    if(leader){const safe=lane.sign>0?coord(leader)-extent(car)-gap:coord(leader)+extent(leader)+gap;next=lane.sign>0?Math.min(next,safe):Math.max(next,safe)}
    car[lane.axis]=next;leader=car;
   });
@@ -72,3 +72,4 @@ $$('[data-preset]').forEach(b=>b.onclick=()=>{$$('[data-preset]').forEach(x=>x.c
 $$('.direction-card,.signal').forEach(el=>el.addEventListener("click",()=>{const dir=el.dataset.dir;if(!dir)return;const target={utara:0,timur:3,selatan:6,barat:9}[dir],active=activeDirs()[0];if(active&&active!==dir)setPhase(phaseIndex-phaseIndex%3+2);else setPhase(target)}));
 $("#themeBtn").onclick=()=>{document.body.classList.toggle("dark-theme");$("#themeBtn").textContent=document.body.classList.contains("dark-theme")?"☀️":"🌙"};
 const initial=new URLSearchParams(location.search).get("mode");setMode(initial==="tanpa"?"tanpa":"mobil");updateUI();
+requestAnimationFrame(tick);
